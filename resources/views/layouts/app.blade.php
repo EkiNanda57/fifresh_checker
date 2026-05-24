@@ -35,13 +35,11 @@
                 {{-- Logo --}}
                 <div class="flex-shrink-0 flex items-center">
                     @guest
-                        {{-- Jika belum login, logo bisa diklik dan kembali ke Home --}}
                         <a href="{{ route('home') }}" class="font-heading font-bold text-2xl text-primary flex items-center gap-2 transition hover:opacity-80">
                             <i class="bi bi-droplet-half text-accent text-3xl"></i>
                             FiFreshChecker
                         </a>
                     @else
-                        {{-- Jika sudah login, logo menjadi teks biasa (tidak bisa diklik) --}}
                         <span class="font-heading font-bold text-2xl text-primary flex items-center gap-2 select-none cursor-default">
                             <i class="bi bi-droplet-half text-accent text-3xl"></i>
                             FiFreshChecker
@@ -71,7 +69,7 @@
 
                         <div class="w-px h-5 bg-gray-200 mx-1"></div>
 
-                        {{-- Dropdown user (pure JS) --}}
+                        {{-- Dropdown user --}}
                         <div class="relative">
                             <button id="user-dropdown-btn"
                                 class="flex items-center gap-1.5 text-sm text-gray-600 hover:text-primary hover:bg-gray-100 px-4 py-2 rounded-lg font-medium transition-colors">
@@ -119,18 +117,13 @@
 
         {{-- Mobile Menu --}}
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-4 space-y-2 shadow-lg absolute w-full z-50">
-            @guest
-                <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center gap-2">
-                    <i class="bi bi-house text-primary/60"></i> Beranda
-                </a>
-            @endguest
-            
-            <a href="{{ route('klasifikasi') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-primary bg-primary/10 flex items-center gap-2">
+
+            <a href="{{ route('klasifikasi') }}" class="block px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('klasifikasi') ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }} flex items-center gap-2">
                 <i class="bi bi-cpu"></i> Klasifikasi AI
             </a>
 
             @auth
-                <a href="{{ route('history.index') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center gap-2">
+                <a href="{{ route('history.index') }}" class="block px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('history.*') ? 'text-primary bg-primary/10' : 'text-gray-700 hover:text-primary hover:bg-gray-50' }} flex items-center gap-2">
                     <i class="bi bi-clock-history text-primary/60"></i> Riwayat Klasifikasi
                 </a>
                 <div class="border-t border-gray-100 pt-2 mt-1">
@@ -147,12 +140,6 @@
                 </div>
             @else
                 <div class="border-t border-gray-100 pt-2 mt-1 space-y-2">
-                    <div class="flex items-start gap-2 px-3 py-2.5 bg-blue-50 rounded-lg border border-blue-100">
-                        <i class="bi bi-clock-history text-primary text-sm mt-0.5 flex-shrink-0"></i>
-                        <p class="text-xs text-primary font-medium leading-relaxed">
-                            Masuk atau daftar untuk menyimpan & melihat riwayat klasifikasi ikan kamu.
-                        </p>
-                    </div>
                     <a href="{{ route('login') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-primary hover:bg-gray-50 flex items-center gap-2 border border-gray-200">
                         <i class="bi bi-person text-primary/60"></i> Masuk
                     </a>
@@ -170,12 +157,11 @@
 
     <footer class="bg-white border-t border-gray-100 py-6 shrink-0">
         <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
-            © 2026 <span class="font-semibold text-gray-700">FiFreshChecker</span>. Inovasi AI untuk Kualitas Pangan.
+            © 2026 <span class="font-semibold text-gray-700">FiFreshChecker</span>. Inovasi Teknologi untuk Kualitas Pangan.
         </div>
     </footer>
 
     <script>
-        // Mobile menu toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileIcon = document.getElementById('mobile-menu-icon');
@@ -186,7 +172,6 @@
             mobileIcon.classList.toggle('bi-x-lg');
         });
 
-        // User dropdown toggle
         const dropdownBtn  = document.getElementById('user-dropdown-btn');
         const dropdownMenu = document.getElementById('user-dropdown-menu');
         const chevron      = document.getElementById('user-chevron');
@@ -198,7 +183,6 @@
                 chevron.classList.toggle('rotate-180');
             });
 
-            // Tutup dropdown kalau klik di luar
             document.addEventListener('click', function () {
                 dropdownMenu.classList.add('hidden');
                 chevron.classList.remove('rotate-180');

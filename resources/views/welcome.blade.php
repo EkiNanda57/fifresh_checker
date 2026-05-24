@@ -88,36 +88,27 @@
                 </button>
             </div>
         </div>
+        {{-- Mobile Menu --}}
         <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
             <div class="flex flex-col px-6 py-5 space-y-4">
                 <a href="#beranda" class="mobile-link text-gray-700 hover:text-primary font-medium flex items-center gap-2 py-1"><i class="bi bi-house text-primary/60"></i> Beranda</a>
                 <a href="#tentang" class="mobile-link text-gray-700 hover:text-primary font-medium flex items-center gap-2 py-1"><i class="bi bi-info-circle text-primary/60"></i> Tentang</a>
                 <a href="#cara-kerja" class="mobile-link text-gray-700 hover:text-primary font-medium flex items-center gap-2 py-1"><i class="bi bi-gear text-primary/60"></i> Cara Kerja</a>
                 <a href="#fitur" class="mobile-link text-gray-700 hover:text-primary font-medium flex items-center gap-2 py-1"><i class="bi bi-stars text-primary/60"></i> Fitur</a>
-                <a href="{{ route('klasifikasi') }}" class="bg-primary hover:bg-primary-dark text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 inline-flex items-center gap-2">
-    Coba Sekarang <i class="bi bi-arrow-right"></i>
-</a>
-
-@auth
-    <a href="{{ route('history.index') }}" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm flex items-center gap-1.5">
-        <i class="bi bi-clock-history"></i> Riwayat
-    </a>
-    <form method="POST" action="{{ route('logout') }}" class="inline">
-        @csrf
-        <button type="submit" class="text-gray-500 hover:text-red-500 font-medium text-sm flex items-center gap-1.5 transition-colors">
-            <i class="bi bi-box-arrow-right"></i> Keluar
-        </button>
-    </form>
-@else
-    <a href="{{ route('login') }}" class="text-gray-600 hover:text-primary font-medium text-sm transition-colors flex items-center gap-1.5">
-        <i class="bi bi-person"></i> Masuk
-    </a>
-    <a href="{{ route('register') }}" class="border border-primary text-primary hover:bg-primary hover:text-white font-semibold px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-1.5">
-        <i class="bi bi-person-plus"></i> Daftar
-    </a>
-@endauth
-            
-            
+                <a href="{{ route('klasifikasi') }}" class="bg-primary hover:bg-primary-dark text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-center">
+                    Coba Sekarang
+                </a>
+                @auth
+                    <a href="{{ route('history.index') }}" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm flex items-center gap-1.5">
+                        <i class="bi bi-clock-history"></i> Riwayat
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="text-gray-500 hover:text-red-500 font-medium text-sm flex items-center gap-1.5 transition-colors">
+                            <i class="bi bi-box-arrow-right"></i> Keluar
+                        </button>
+                    </form>
+                @endauth
             </div>
         </div>
     </nav>
@@ -143,12 +134,8 @@
                         Teknologi <em>Machine Learning</em> dengan algoritma <strong class="text-white font-semibold">Naïve Bayes</strong> untuk menganalisis tingkat kesegaran ikan secara otomatis melalui citra insang ikan.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start fade-in fade-in-delay-3">
-                        <a href="{{ route('klasifikasi') }}"
-                            class="bg-accent hover:bg-[#00a8af] text-white text-lg font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:-translate-y-1 glow-accent inline-flex items-center justify-center gap-2 group relative">
+                        <a href="{{ route('klasifikasi') }}" class="bg-accent hover:bg-[#00a8af] text-white text-lg font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:-translate-y-1 glow-accent inline-flex items-center justify-center gap-2">
                             <i class="bi bi-camera"></i> Mulai Analisis
-                            <span class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-black/80 text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                                <i class="bi bi-cpu mr-1"></i> Klasifikasi tanpa perlu login
-                            </span>
                         </a>
 
                         @guest
@@ -156,7 +143,6 @@
                                 class="border border-white/30 hover:border-white/60 text-white text-lg font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:bg-white/10 inline-flex items-center justify-center gap-2 group relative"
                                 title="Login untuk menyimpan riwayat klasifikasi">
                                 <i class="bi bi-person-circle"></i> Login
-                                {{-- Tooltip info riwayat --}}
                                 <span class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-black/80 text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                                     <i class="bi bi-clock-history mr-1"></i> Login untuk lihat riwayat
                                 </span>
@@ -169,7 +155,6 @@
                         @endguest
                     </div>
 
-                    <!-- Stats — tanpa angka akurasi dan fitur yang bisa berubah -->
                     <div class="grid grid-cols-3 gap-4 mt-12 fade-in fade-in-delay-4">
                         <div class="stat-card rounded-xl p-4 text-center">
                             <div class="font-heading text-2xl font-bold text-white">4</div>
@@ -293,7 +278,6 @@
 
             <div class="grid md:grid-cols-3 gap-8 relative">
                 <div class="hidden md:block absolute top-12 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-primary/30 via-accent/50 to-primary/30 z-0"></div>
-
                 <div class="step-card bg-white rounded-2xl p-8 border border-gray-100 relative z-10 fade-in">
                     <div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-primary/20">
                         <i class="bi bi-camera-fill"></i>
@@ -302,7 +286,6 @@
                     <h4 class="font-heading text-xl font-bold text-gray-900 mb-3">Upload Foto Insang</h4>
                     <p class="text-gray-500 leading-relaxed">Foto insang ikan dari jarak dekat menggunakan kamera smartphone. Pastikan insang terlihat jelas dan pencahayaan cukup.</p>
                 </div>
-
                 <div class="step-card bg-white rounded-2xl p-8 border border-gray-100 relative z-10 fade-in fade-in-delay-1">
                     <div class="w-14 h-14 bg-accent text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-accent/20">
                         <i class="bi bi-cpu-fill"></i>
@@ -311,7 +294,6 @@
                     <h4 class="font-heading text-xl font-bold text-gray-900 mb-3">Proses AI</h4>
                     <p class="text-gray-500 leading-relaxed">Sistem memvalidasi objek, mengekstraksi fitur citra warna dan tekstur, lalu diklasifikasikan oleh model Naïve Bayes.</p>
                 </div>
-
                 <div class="step-card bg-white rounded-2xl p-8 border border-gray-100 relative z-10 fade-in fade-in-delay-2">
                     <div class="w-14 h-14 bg-green-500 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-green-500/20">
                         <i class="bi bi-bar-chart-fill"></i>
@@ -322,7 +304,6 @@
                 </div>
             </div>
 
-            <!-- 4 Level kesegaran -->
             <div class="mt-16 fade-in">
                 <h3 class="font-heading text-xl font-bold text-center text-gray-900 mb-8">4 Tingkat Kesegaran</h3>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -363,7 +344,6 @@
                 <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">Didukung Teknologi Terkini</h2>
                 <p class="text-gray-500 text-lg max-w-2xl mx-auto">Sistem yang dirancang untuk kemudahan penggunaan dengan analisis yang akurat dan terpercaya</p>
             </div>
-
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="group bg-white p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/8 hover:border-primary/20 transition-all duration-300 fade-in">
                     <div class="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
@@ -372,7 +352,6 @@
                     <h4 class="font-heading text-xl font-bold text-gray-900 mb-3">Upload Mudah</h4>
                     <p class="text-gray-500 leading-relaxed">Unggah foto insang ikan langsung dari galeri atau ambil gambar menggunakan kamera smartphone. Format JPG, JPEG, dan PNG didukung.</p>
                 </div>
-
                 <div class="group bg-white p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl hover:shadow-accent/8 hover:border-accent/20 transition-all duration-300 fade-in fade-in-delay-1 relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-accent text-white text-xs font-bold px-3 py-1 rounded-bl-xl">Inti Sistem</div>
                     <div class="w-14 h-14 bg-accent/10 text-accent rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accent group-hover:text-white transition-all duration-300 group-hover:scale-110">
@@ -381,7 +360,6 @@
                     <h4 class="font-heading text-xl font-bold text-gray-900 mb-3">Analisis AI Akurat</h4>
                     <p class="text-gray-500 leading-relaxed">Model Naïve Bayes dilatih dengan dataset insang ikan untuk mengklasifikasikan tingkat kesegaran secara otomatis dan efisien.</p>
                 </div>
-
                 <div class="group bg-white p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl hover:shadow-green-500/8 hover:border-green-200 transition-all duration-300 fade-in fade-in-delay-2">
                     <div class="w-14 h-14 bg-green-100 text-green-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-green-500 group-hover:text-white transition-all duration-300 group-hover:scale-110">
                         <i class="bi bi-lightning-charge-fill"></i>
@@ -398,45 +376,26 @@
     <section class="py-16 bg-white border-y border-gray-100">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-
-                {{-- Icon --}}
                 <div class="flex-shrink-0 w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center">
                     <i class="bi bi-clock-history text-primary text-4xl"></i>
                 </div>
-
-                {{-- Teks --}}
                 <div class="flex-1 text-center md:text-left">
-                    <h3 class="font-heading text-2xl md:text-3xl font-bold text-gray-900 mb-2">
-                        Simpan & Pantau Riwayat Klasifikasi
-                    </h3>
-                    <p class="text-gray-500 text-base md:text-lg leading-relaxed">
-                        Masuk atau daftar gratis untuk menyimpan semua hasil analisis ikan secara otomatis dan melihat riwayat klasifikasi kapan saja.
-                    </p>
+                    <h3 class="font-heading text-2xl md:text-3xl font-bold text-gray-900 mb-2">Simpan & Pantau Riwayat Klasifikasi</h3>
+                    <p class="text-gray-500 text-base md:text-lg leading-relaxed">Masuk atau daftar gratis untuk menyimpan semua hasil analisis ikan secara otomatis dan melihat riwayat klasifikasi kapan saja.</p>
                     <ul class="mt-4 flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-1.5">
-                            <i class="bi bi-check-circle-fill text-green-500"></i> Hasil tersimpan otomatis
-                        </li>
-                        <li class="flex items-center gap-1.5">
-                            <i class="bi bi-check-circle-fill text-green-500"></i> Lihat riwayat kapan saja
-                        </li>
-                        <li class="flex items-center gap-1.5">
-                            <i class="bi bi-check-circle-fill text-green-500"></i> Gratis tanpa biaya
-                        </li>
+                        <li class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-green-500"></i> Hasil tersimpan otomatis</li>
+                        <li class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-green-500"></i> Lihat riwayat kapan saja</li>
+                        <li class="flex items-center gap-1.5"><i class="bi bi-check-circle-fill text-green-500"></i> Gratis tanpa biaya</li>
                     </ul>
                 </div>
-
-                {{-- Tombol --}}
                 <div class="flex flex-col gap-3 flex-shrink-0 w-full md:w-auto">
-                    <a href="{{ route('register') }}"
-                        class="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3.5 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg text-center flex items-center justify-center gap-2">
+                    <a href="{{ route('register') }}" class="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3.5 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg text-center flex items-center justify-center gap-2">
                         <i class="bi bi-person-plus"></i> Daftar Gratis
                     </a>
-                    <a href="{{ route('login') }}"
-                        class="border border-primary/30 text-primary hover:bg-primary/5 font-semibold px-8 py-3.5 rounded-xl transition-all text-center flex items-center justify-center gap-2">
+                    <a href="{{ route('login') }}" class="border border-primary/30 text-primary hover:bg-primary/5 font-semibold px-8 py-3.5 rounded-xl transition-all text-center flex items-center justify-center gap-2">
                         <i class="bi bi-person"></i> Sudah punya akun? Masuk
                     </a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -451,48 +410,33 @@
             <p class="text-white/60 text-base md:text-lg">Gratis · Tanpa Pendaftaran · Hasil dalam Detik</p>
         </div>
     </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-gray-900 text-gray-400 py-14 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between gap-10 mb-10">
-
-            {{-- Kiri: Logo + deskripsi --}}
-            <div class="max-w-sm">
-                <a href="{{ route('home') }}" class="font-heading font-bold text-2xl text-white flex items-center gap-2 mb-4 hover:text-cyan-400 transition-colors">
-                    <i class="bi bi-droplet-half text-cyan-500 text-3xl"></i>
-                    <span>FiFresh<span class="text-accent">Checker</span></span>
-                </a>
-                <p class="text-gray-500 text-sm leading-relaxed">Sistem klasifikasi kesegaran ikan berbasis AI menggunakan algoritma Naïve Bayes dan analisis citra insang ikan.</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-10 mb-10">
+                <div class="max-w-sm">
+                    <a href="{{ route('home') }}" class="font-heading font-bold text-2xl text-white flex items-center gap-2 mb-4 hover:text-cyan-400 transition-colors">
+                        <i class="bi bi-droplet-half text-cyan-500 text-3xl"></i>
+                        <span>FiFresh<span class="text-accent">Checker</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm leading-relaxed">Sistem klasifikasi kesegaran ikan berbasis AI menggunakan algoritma Naïve Bayes dan analisis citra insang ikan.</p>
+                </div>
+                <div>
+                    <h5 class="font-heading font-semibold text-white mb-4">Tentang Sistem</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2 text-gray-400"><i class="bi bi-mortarboard-fill text-accent mt-0.5 flex-shrink-0"></i><span>Tugas Akhir D3 Manajemen Informatika</span></li>
+                        <li class="flex items-start gap-2 text-gray-400"><i class="bi bi-building text-accent mt-0.5 flex-shrink-0"></i><span>Politeknik Negeri Jember</span></li>
+                        <li class="flex items-start gap-2 text-gray-400"><i class="bi bi-person-fill text-accent mt-0.5 flex-shrink-0"></i><span>Eki Nanda Lepa — E31230794</span></li>
+                        <li class="flex items-start gap-2 text-gray-400"><i class="bi bi-calendar3 text-accent mt-0.5 flex-shrink-0"></i><span>Tahun Akademik 2025/2026</span></li>
+                    </ul>
+                </div>
             </div>
-
-            {{-- Kanan: Tentang Sistem --}}
-            <div>
-                <h5 class="font-heading font-semibold text-white mb-4">Tentang Sistem</h5>
-                <ul class="space-y-3 text-sm">
-                    <li class="flex items-start gap-2 text-gray-400">
-                        <i class="bi bi-mortarboard-fill text-accent mt-0.5 flex-shrink-0"></i>
-                        <span>Tugas Akhir D3 Manajemen Informatika</span>
-                    </li>
-                    <li class="flex items-start gap-2 text-gray-400">
-                        <i class="bi bi-building text-accent mt-0.5 flex-shrink-0"></i>
-                        <span>Politeknik Negeri Jember</span>
-                    </li>
-                    <li class="flex items-start gap-2 text-gray-400">
-                        <i class="bi bi-person-fill text-accent mt-0.5 flex-shrink-0"></i>
-                        <span>Eki Nanda Lepa — E31230794</span>
-                    </li>
-                    <li class="flex items-start gap-2 text-gray-400">
-                        <i class="bi bi-calendar3 text-accent mt-0.5 flex-shrink-0"></i>
-                        <span>Tahun Akademik 2025/2026</span>
-                    </li>
-                </ul>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p>&copy; 2026 FiFreshChecker. Hak Cipta Dilindungi.</p>
+                <p class="text-gray-600">Teknologi Informasi · Politeknik Negeri Jember</p>
             </div>
         </div>
-        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <p>&copy; 2026 FiFreshChecker. Hak Cipta Dilindungi.</p>
-            <p class="text-gray-600">Teknologi Informasi · Politeknik Negeri Jember</p>
-        </div>
-    </div>
     </footer>
 
     <!-- ==================== JAVASCRIPT ==================== -->
